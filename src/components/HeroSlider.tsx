@@ -49,15 +49,9 @@ const HeroSlider = () => {
           <h1 className="font-script text-5xl md:text-7xl lg:text-8xl text-primary-foreground mb-4 drop-shadow-lg">
             {slides[current].title}
           </h1>
-          <p className="font-body text-lg md:text-xl text-primary-foreground/90 mb-8 max-w-2xl mx-auto">
+          <p className="font-body text-lg md:text-xl text-primary-foreground/90 max-w-2xl mx-auto">
             {slides[current].subtitle}
           </p>
-          <Link
-            to="/contact"
-            className="inline-flex bg-primary text-primary-foreground px-8 py-3 rounded-full font-body font-bold text-lg hover:opacity-90 transition-opacity shadow-lg"
-          >
-            Book Us For Your Event ✨
-          </Link>
         </motion.div>
       </div>
 
