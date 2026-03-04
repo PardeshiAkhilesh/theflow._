@@ -40,12 +40,6 @@ const Navbar = () => {
           ))}
         </ul>
 
-        <Link
-          to="/contact"
-          className="hidden md:inline-flex bg-primary text-primary-foreground px-5 py-2.5 rounded-full font-body font-semibold text-sm hover:opacity-90 transition-opacity"
-        >
-          Book Us ✨
-        </Link>
 
         {/* Mobile toggle */}
         <button onClick={() => setIsOpen(!isOpen)} className="md:hidden text-foreground">
@@ -76,15 +70,6 @@ const Navbar = () => {
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link
-                  to="/contact"
-                  onClick={() => setIsOpen(false)}
-                  className="bg-primary text-primary-foreground px-6 py-2.5 rounded-full font-body font-semibold"
-                >
-                  Book Us ✨
-                </Link>
-              </li>
             </ul>
           </motion.div>
         )}
