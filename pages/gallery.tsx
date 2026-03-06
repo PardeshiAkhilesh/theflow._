@@ -1,19 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { Star } from "@/components/DoodleElements";
-
-import girlsImg1 from "@/assets/gallery-girls-1.jpg";
-import girlsImg2 from "@/assets/gallery-girls-2.jpg";
-import girlsImg3 from "@/assets/gallery-girls-3.jpg";
-import boysImg1 from "@/assets/gallery-boys-1.jpg";
-import boysImg2 from "@/assets/gallery-boys-2.jpg";
-import boysImg3 from "@/assets/gallery-boys-3.jpg";
-import kidsImg1 from "@/assets/gallery-kids-1.jpg";
-import kidsImg2 from "@/assets/gallery-kids-2.jpg";
-import kidsImg3 from "@/assets/gallery-kids-3.jpg";
-import workSamples1 from "@/assets/work-samples-1.jpeg";
-import workSamples2 from "@/assets/work-samples-2.jpeg";
 
 const categories = [
   { name: "All", key: "all" },
@@ -23,25 +11,26 @@ const categories = [
   { name: "Our Real Work", key: "real" },
 ];
 
-const images = [
-  { src: girlsImg1, cat: "girls", title: "Butterfly Magic" },
-  { src: girlsImg2, cat: "girls", title: "Flower Vine" },
-  { src: girlsImg3, cat: "girls", title: "Rainbow Star" },
-  { src: boysImg1, cat: "boys", title: "Spider Hero" },
-  { src: boysImg2, cat: "boys", title: "Dragon Mask" },
-  { src: boysImg3, cat: "boys", title: "Tiger Face" },
-  { src: kidsImg1, cat: "kids", title: "Kitty Cat" },
-  { src: kidsImg2, cat: "kids", title: "Unicorn Dream" },
-  { src: kidsImg3, cat: "kids", title: "Puppy Love" },
-  { src: workSamples1, cat: "real", title: "Face Painting & Tattoos" },
-  { src: workSamples2, cat: "real", title: "Happy Customers" },
-];
-
-const Gallery = () => {
+export default function Gallery() {
   const [activeCategory, setActiveCategory] = useState("all");
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
+  const [images, setImages] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  const filtered = activeCategory === "all" ? images : images.filter((img) => img.cat === activeCategory);
+  useEffect(() => {
+    fetchImages();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeCategory]);
+
+  const fetchImages = async () => {
+    setLoading(true);
+    const res = await fetch(`/api/gallery?category=${activeCategory}`);
+    const data = await res.json();
+    if (data.success) {
+      setImages(data.data);
+    }
+    setLoading(false);
+  };
 
   return (
     <div className="pt-20 md:pt-24 pb-20">
@@ -75,29 +64,33 @@ const Gallery = () => {
 
       {/* Grid */}
       <div className="container mx-auto px-4">
-        <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <AnimatePresence mode="popLayout">
-            {filtered.map((img) => (
-              <motion.div
-                key={img.src}
-                layout
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.3 }}
-                className="relative group cursor-pointer overflow-hidden rounded-2xl shadow-md"
-                onClick={() => setLightboxImage(img.src)}
-              >
-                <img src={img.src} alt={img.title} className="w-full h-72 object-cover group-hover:scale-110 transition-transform duration-500" />
-                <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/40 transition-all duration-300 flex items-end">
-                  <div className="p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                    <p className="font-display text-primary-foreground text-lg font-semibold">{img.title}</p>
+        {loading ? (
+          <div className="text-center py-20">Loading...</div>
+        ) : (
+          <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <AnimatePresence mode="popLayout">
+              {images.map((img: any) => (
+                <motion.div
+                  key={img._id}
+                  layout
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  transition={{ duration: 0.3 }}
+                  className="relative group cursor-pointer overflow-hidden rounded-2xl shadow-md"
+                  onClick={() => setLightboxImage(img.imageUrl)}
+                >
+                  <img src={img.imageUrl} alt={img.title} className="w-full h-72 object-cover group-hover:scale-110 transition-transform duration-500" />
+                  <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/40 transition-all duration-300 flex items-end">
+                    <div className="p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                      <p className="font-display text-primary-foreground text-lg font-semibold">{img.title}</p>
+                    </div>
                   </div>
-                </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </motion.div>
+        )}
       </div>
 
       {/* Lightbox */}
@@ -130,6 +123,4 @@ const Gallery = () => {
       </AnimatePresence>
     </div>
   );
-};
-
-export default Gallery;
+}

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { Paintbrush, Sparkles, PartyPopper } from "lucide-react";
 import HeroSlider from "@/components/HeroSlider";
 import { Star, Heart } from "@/components/DoodleElements";
@@ -12,7 +12,7 @@ const fadeUp = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
 };
 
-const Index = () => {
+export default function Home() {
   return (
     <div>
       <HeroSlider />
@@ -27,7 +27,7 @@ const Index = () => {
             </h2>
             <div className="section-divider mb-6" />
             <p className="font-body text-lg text-muted-foreground leading-relaxed">
-              We're a creative duo who bring art to life at college events, festivals, and celebrations.
+              We&apos;re a creative duo who bring art to life at college events, festivals, and celebrations.
               From stunning face paintings to beautiful temporary tattoos, we paint joy on every face! ✨
             </p>
           </motion.div>
@@ -81,12 +81,12 @@ const Index = () => {
                 variants={{ ...fadeUp, visible: { ...fadeUp.visible, transition: { delay: i * 0.2, duration: 0.6 } } }}
                 className="rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow"
               >
-                <img src={img} alt={`Work sample ${i + 1}`} className="w-full h-80 object-cover hover:scale-105 transition-transform duration-500" />
+                <img src={img.src} alt={`Work sample ${i + 1}`} className="w-full h-80 object-cover hover:scale-105 transition-transform duration-500" />
               </motion.div>
             ))}
           </div>
           <div className="text-center mt-8">
-            <Link to="/gallery" className="inline-flex bg-primary text-primary-foreground px-6 py-3 rounded-full font-body font-semibold hover:opacity-90 transition-opacity">
+            <Link href="/gallery" className="inline-flex bg-primary text-primary-foreground px-6 py-3 rounded-full font-body font-semibold hover:opacity-90 transition-opacity">
               View Full Gallery →
             </Link>
           </div>
@@ -101,7 +101,7 @@ const Index = () => {
           </motion.h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
-              <img src={founders} alt="Founders of Flow" className="rounded-2xl shadow-lg w-full" />
+              <img src={founders.src} alt="Founders of Flow" className="rounded-2xl shadow-lg w-full" />
             </motion.div>
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={{ ...fadeUp, visible: { ...fadeUp.visible, transition: { delay: 0.2, duration: 0.6 } } }}>
               <h3 className="font-script text-3xl text-primary mb-6">Founders of Flow</h3>
@@ -134,7 +134,7 @@ const Index = () => {
             Book The Flow for your next college fest, birthday party, or event!
           </p>
           <Link
-            to="/contact"
+            href="/contact"
             className="inline-flex bg-primary-foreground text-primary px-8 py-3 rounded-full font-body font-bold text-lg hover:opacity-90 transition-opacity"
           >
             Book Us Now ✨
@@ -143,6 +143,4 @@ const Index = () => {
       </section>
     </div>
   );
-};
-
-export default Index;
+}

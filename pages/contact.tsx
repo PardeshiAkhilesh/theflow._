@@ -9,14 +9,30 @@ const fadeUp = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
 };
 
-const Contact = () => {
+export default function Contact() {
   const [form, setForm] = useState({ name: "", phone: "", eventType: "", date: "", message: "" });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const text = `Hi! I'm ${form.name}.%0AEvent: ${form.eventType}%0ADate: ${form.date}%0AMessage: ${form.message}`;
-    window.open(`https://wa.me/918421252194?text=${text}`, "_blank");
-    toast.success("Redirecting to WhatsApp! 🎉");
+    
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+
+      if (res.ok) {
+        toast.success("Message sent! We'll contact you soon. 🎉");
+        const text = `Hi! I'm ${form.name}.%0AEvent: ${form.eventType}%0ADate: ${form.date}%0AMessage: ${form.message}`;
+        window.open(`https://wa.me/918421252194?text=${text}`, "_blank");
+        setForm({ name: "", phone: "", eventType: "", date: "", message: "" });
+      } else {
+        toast.error("Failed to send message. Please try again.");
+      }
+    } catch (error) {
+      toast.error("Something went wrong. Please try again.");
+    }
   };
 
   return (
@@ -140,6 +156,4 @@ const Contact = () => {
       </div>
     </div>
   );
-};
-
-export default Contact;
+}

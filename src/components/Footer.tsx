@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { Instagram, Phone, Heart } from "lucide-react";
 
 const Footer = () => (
@@ -16,7 +16,7 @@ const Footer = () => (
           <ul className="space-y-2">
             {["Home", "Gallery", "Services", "About", "Contact"].map((item) => (
               <li key={item}>
-                <Link to={item === "Home" ? "/" : `/${item.toLowerCase()}`} className="font-body text-sm text-primary-foreground/70 hover:text-primary-foreground transition-colors">
+                <Link href={item === "Home" ? "/" : `/${item.toLowerCase()}`} className="font-body text-sm text-primary-foreground/70 hover:text-primary-foreground transition-colors">
                   {item}
                 </Link>
               </li>

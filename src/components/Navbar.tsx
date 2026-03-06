@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import Link from "next/link";
+import { useRouter } from "next/router";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import logo from "@/assets/logo.png";
@@ -14,13 +15,13 @@ const navItems = [
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const location = useLocation();
+  const router = useRouter();
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-md border-b border-border">
       <div className="container mx-auto px-4 flex items-center justify-between h-16 md:h-20">
-        <Link to="/" className="flex items-center gap-2">
-          <img src={logo} alt="The Flow Logo" className="h-12 md:h-16 w-auto" />
+        <Link href="/" className="flex items-center gap-2">
+          <img src={logo.src} alt="The Flow Logo" className="h-12 md:h-16 w-auto" />
           <span className="font-script text-2xl md:text-3xl text-primary font-bold">The Flow</span>
         </Link>
 
@@ -29,9 +30,9 @@ const Navbar = () => {
           {navItems.map((item) => (
             <li key={item.path}>
               <Link
-                to={item.path}
+                href={item.path}
                 className={`font-body font-semibold text-sm uppercase tracking-wider transition-colors hover:text-primary ${
-                  location.pathname === item.path ? "text-primary" : "text-foreground/70"
+                  router.pathname === item.path ? "text-primary" : "text-foreground/70"
                 }`}
               >
                 {item.label}
@@ -60,10 +61,10 @@ const Navbar = () => {
               {navItems.map((item) => (
                 <li key={item.path}>
                   <Link
-                    to={item.path}
+                    href={item.path}
                     onClick={() => setIsOpen(false)}
                     className={`font-body font-semibold text-lg ${
-                      location.pathname === item.path ? "text-primary" : "text-foreground/70"
+                      router.pathname === item.path ? "text-primary" : "text-foreground/70"
                     }`}
                   >
                     {item.label}
